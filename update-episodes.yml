@@ -1,0 +1,30 @@
+name: Add new episodes
+
+on:
+  schedule:
+    # Every 30 minutes on Friday evenings, and once every morning as a back-up (UK time is UTC in winter)
+    - cron: "*/30 17-23 * * 5"
+    - cron: "0 8 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/update_episodes.py
+      - name: Save any new episodes
+        run: |
+          if [ -n "$(git status --porcelain episodes.json)" ]; then
+            git config user.name "Nut of the Week bot"
+            git config user.email "actions@users.noreply.github.com"
+            git add episodes.json
+            git commit -m "Add new episode(s)"
+            git push
+          fi
