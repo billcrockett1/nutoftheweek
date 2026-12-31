@@ -1,0 +1,69 @@
+/* Nut of the Week – shared styles */
+:root{
+  color-scheme:dark;
+  --bg:#1e120a; --panel:#2e1c10; --wood:#8a5a2b;
+  --gold:#e8b54a; --cream:#f2e6cc; --soft:#d9c7a3; --dim:#bfa982;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--cream);font:17px/1.6 "Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:var(--cream);text-decoration:none}
+a:hover{color:var(--gold)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+h1,h2,h3{margin:0;font-weight:700;line-height:1.1}
+p{margin:0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.band{background:var(--panel);border-top:4px solid var(--wood);border-bottom:4px solid var(--wood)}
+.kicker{font-size:14px;font-weight:700;letter-spacing:.15em;color:var(--gold)}
+.lede{font-size:18px;color:var(--soft)}
+.btn{display:inline-block;background:var(--gold);color:var(--bg);font-weight:700;padding:14px 26px;border-radius:4px;border:0;font:inherit;font-weight:700;cursor:pointer}
+.btn:hover{background:var(--cream);color:var(--bg)}
+.btn.ghost{background:none;border:2px solid var(--cream);color:var(--cream);padding:12px 24px}
+.btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
+.row{display:flex;flex-wrap:wrap;gap:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* header */
+.top{background:var(--panel);border-bottom:4px solid var(--wood);position:sticky;top:0;z-index:20}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding-top:12px;padding-bottom:12px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:20px;color:var(--gold)}
+.brand img{width:52px;height:52px;border-radius:6px}
+.top nav{display:flex;flex-wrap:wrap;gap:6px 26px;font-weight:700}
+.top nav a{padding:8px 0}
+.top nav a[aria-current]{color:var(--gold);border-bottom:3px solid var(--gold)}
+
+/* footer */
+.foot{background:var(--panel);border-top:4px solid var(--wood);margin-top:0}
+.foot .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding-top:32px;padding-bottom:32px}
+.foot small{display:block;color:var(--soft);font-size:14px}
+.social{display:flex;gap:12px}
+.social a{width:48px;height:48px;border-radius:50%;background:var(--cream);display:grid;place-items:center}
+.social a:hover{background:var(--gold)}
+.social svg{width:22px;height:22px;fill:var(--bg)}
+
+/* episode tiles (gallery + home) */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:28px}
+.tile{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:8px}
+.tile:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:8px}
+.thumb{position:relative;aspect-ratio:9/16;background:#3a2414 url(../img/banner-tall.jpg) center/cover no-repeat;border:3px solid var(--wood);border-radius:8px;overflow:hidden}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.thumb .play{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;background:rgba(242,230,204,.92);display:grid;place-items:center}
+.thumb .play svg{width:28px;height:28px;fill:var(--bg);margin-left:4px}
+.tag{position:absolute;top:10px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:20px}
+.tag.src{left:10px;background:#000;color:#fff}
+.tag.ep{right:10px;background:var(--gold);color:var(--bg)}
+.tile:hover .thumb{border-color:var(--gold)}
+.cta{position:absolute;left:12px;right:12px;bottom:16px;background:var(--gold);color:var(--bg);font-weight:700;font-size:16px;line-height:1.3;text-align:center;padding:12px 10px;border-radius:4px}
+.tile:hover .cta{background:var(--cream)}
+.tile b{font-size:18px;color:var(--cream)}
+.tile span.d{font-size:14px;color:var(--dim)}
+
+/* player pop-up */
+.player{position:fixed;inset:0;background:rgba(10,5,2,.9);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}
+.player.open{display:flex}
+.player .box{display:flex;flex-direction:column;align-items:center;gap:14px;width:min(420px,100%)}
+.player .screen{width:100%;aspect-ratio:9/16;max-height:72vh;background:#000;border:3px solid var(--wood);border-radius:10px;overflow:hidden;display:grid;place-items:center;text-align:center;padding:0}
+.player .screen.wide{aspect-ratio:16/9}
+.player iframe{width:100%;height:100%;border:0}
+.player h3{font-size:20px;text-align:center}
