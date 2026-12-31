@@ -2,8 +2,9 @@ name: Add new episodes
 
 on:
   schedule:
-    # Every 30 minutes on Friday evenings, and once every morning as a back-up (UK time is UTC in winter)
-    - cron: "*/30 17-23 * * 5"
+    # Every 30 minutes from 5pm to midnight, every day (catches Fridays, Saturdays and specials),
+    # plus once every morning as a back-up. UK time is UTC in winter, an hour ahead in summer.
+    - cron: "*/30 17-23 * * *"
     - cron: "0 8 * * *"
   workflow_dispatch:
 
