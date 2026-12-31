@@ -81,7 +81,7 @@ const YOUTUBE_CHANNEL_ID = 'UCp9k0dAETmlXVQJFVQKYAlA';
       const count = document.getElementById('count');
       const channel = document.getElementById('channel');
       if (channel) {
-        channel.innerHTML = uploads
+        channel.innerHTML = list.length ? '' : uploads
           ? `<div style="display:flex;flex-direction:column;gap:16px;margin-top:${list.length ? 56 : 0}px"><h2 style="font-size:28px">Every episode on YouTube</h2>${uploadsPlayer('Nut of the Week on YouTube')}</div>`
           : (list.length ? '' : `<div style="text-align:center;display:flex;flex-direction:column;gap:20px;padding:24px 0"><p class="lede">The full collection is on its way here. Until then, catch every episode on Melvyn's channels.</p>${followLinks}</div>`);
       }
