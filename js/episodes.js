@@ -17,6 +17,8 @@ const YOUTUBE_CHANNEL_ID = 'UCp9k0dAETmlXVQJFVQKYAlA';
       return {name:'TikTok', embed:`https://www.tiktok.com/embed/v2/${m[1]}`};
     if ((m = u.match(/instagram\.com\/(?:reel|p)\/([\w-]+)/)))
       return {name:'Instagram', embed:`https://www.instagram.com/reel/${m[1]}/embed`};
+    if (/facebook\.com\/photo/.test(u))
+      return {name:'Photo', embed:`https://www.facebook.com/plugins/post.php?href=${encodeURIComponent(u)}&show_text=false&width=400`};
     if (/facebook\.com|fb\.watch/.test(u))
       return {name:'Facebook', embed:`https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(u)}&show_text=false`};
     return {name:'Video', embed:''};
@@ -33,8 +35,8 @@ const YOUTUBE_CHANNEL_ID = 'UCp9k0dAETmlXVQJFVQKYAlA';
   function tile(ep, i, latest) {
     const s = source(ep.url);
     const img = s.thumb ? `<img src="${esc(s.thumb)}" alt="" loading="lazy" onerror="this.remove()">` : '';
-    return `<button class="tile" type="button" data-i="${i}" aria-label="Play episode ${esc(ep.num)}: ${esc(ep.title)}">
-      <span class="thumb">${img}<span class="tag src">${s.name}</span><span class="tag ep">EP ${esc(ep.num)}</span>${latest ? `<span class="cta">Click here to see this week's nut or comestible</span>` : `<span class="play">${playIcon}</span>`}</span>
+    return `<button class="tile" type="button" data-i="${i}" aria-label="Open ${ep.num > 0 ? 'episode ' + esc(ep.num) : 'early days'}: ${esc(ep.title)}">
+      <span class="thumb">${img}<span class="tag src">${s.name}</span><span class="tag ep">${ep.num > 0 ? 'EP ' + esc(ep.num) : 'EARLY DAYS'}</span>${latest ? `<span class="cta">Click here to see this week's nut or comestible</span>` : `<span class="play">${playIcon}</span>`}</span>
       <b>${esc(ep.title)}</b><span class="d">${esc(niceDate(ep.date))}</span></button>`;
   }
 
@@ -48,7 +50,7 @@ const YOUTUBE_CHANNEL_ID = 'UCp9k0dAETmlXVQJFVQKYAlA';
     screen.innerHTML = s.embed
       ? `<iframe src="${esc(s.embed)}" title="${esc(ep.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`
       : `<p style="padding:24px;color:var(--soft)">The video plays here on the live site.</p>`;
-    heading.textContent = ep.num ? `EP ${ep.num} · ${ep.title}` : ep.title;
+    heading.textContent = ep.num > 0 ? `EP ${ep.num} · ${ep.title}` : ep.title;
     player.classList.add('open');
     player.querySelector('.close').focus();
   }
